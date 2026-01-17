@@ -1,63 +1,69 @@
-import { PrismaClient } from '@/generated/prisma';
 import { NextRequest, NextResponse } from 'next/server';
 
-const prisma = new PrismaClient();
+const mockProducts = [
+  {
+    id: "1",
+    name: "Adjustable Dumbbells Set",
+    description: "Professional grade adjustable dumbbells from 5-50 lbs. Perfect for home workouts and strength training.",
+    price: 299.99,
+    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop",
+    category: "weights",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "2",
+    name: "Yoga Mat Premium",
+    description: "Non-slip yoga mat with excellent cushioning. Ideal for yoga, pilates, and floor exercises.",
+    price: 49.99,
+    image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=400&fit=crop",
+    category: "accessories",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "3",
+    name: "Protein Powder - Whey Isolate",
+    description: "High-quality whey protein isolate, 25g protein per serving. Supports muscle recovery and growth.",
+    price: 39.99,
+    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop",
+    category: "supplements",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: "4",
+    name: "Treadmill Electric",
+    description: "Foldable electric treadmill with incline adjustment. Perfect for cardio workouts at home.",
+    price: 899.99,
+    image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=400&fit=crop",
+    category: "cardio",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+];
 
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  try {
-    const product = await prisma.product.findUnique({
-      where: { id: params.id },
-    });
-
-    if (!product) {
-      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
-    }
-
-    return NextResponse.json(product);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to fetch product' }, { status: 500 });
+  const mockProduct = mockProducts.find(p => p.id === params.id);
+  if (mockProduct) {
+    return NextResponse.json(mockProduct);
   }
+  return NextResponse.json({ error: 'Product not found' }, { status: 404 });
 }
 
 export async function PUT(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  try {
-    const body = await request.json();
-    const { name, description, price, image, category } = body;
-
-    const product = await prisma.product.update({
-      where: { id: params.id },
-      data: {
-        name,
-        description,
-        price: price ? parseFloat(price) : undefined,
-        image,
-        category,
-      },
-    });
-
-    return NextResponse.json(product);
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to update product' }, { status: 500 });
-  }
+  return NextResponse.json({ error: 'Update not implemented' }, { status: 501 });
 }
 
 export async function DELETE(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  try {
-    await prisma.product.delete({
-      where: { id: params.id },
-    });
-
-    return NextResponse.json({ message: 'Product deleted' });
-  } catch (error) {
-    return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 });
-  }
+  return NextResponse.json({ error: 'Delete not implemented' }, { status: 501 });
 }
