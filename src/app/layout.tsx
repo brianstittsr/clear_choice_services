@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Clear Choice Services | Professional Cleaning Solutions",
-  description: "Clear Choice Services provides professional residential and commercial cleaning services. Trusted, reliable, and thorough cleaning solutions for your home or business.",
-  keywords: ["cleaning services", "professional cleaning", "residential cleaning", "commercial cleaning", "deep cleaning"],
-  authors: [{ name: "Clear Choice Services" }],
+  title: "FitGear Pro | Premium Fitness Equipment & Accessories",
+  description: "Shop premium fitness equipment, supplements, and accessories at FitGear Pro. Transform your workout with our wide selection of gym gear and nutrition products.",
+  keywords: ["fitness equipment", "gym gear", "supplements", "workout accessories", "fitness store", "nutrition"],
+  authors: [{ name: "FitGear Pro" }],
   openGraph: {
-    title: "Clear Choice Services | Professional Cleaning Solutions",
-    description: "Professional residential and commercial cleaning services you can trust.",
+    title: "FitGear Pro | Premium Fitness Equipment & Accessories",
+    description: "Your ultimate destination for premium fitness products and gear.",
     type: "website",
     locale: "en_US",
-    siteName: "Clear Choice Services",
+    siteName: "FitGear Pro",
   },
 };
 

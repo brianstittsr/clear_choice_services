@@ -1,12 +1,15 @@
+'use client';
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  Home,
-  Building2,
-  Sparkles,
-  Truck,
+  Dumbbell,
+  Heart,
+  Zap,
+  Trophy,
   CheckCircle,
   Star,
   ArrowRight,
@@ -15,73 +18,73 @@ import {
   Users,
 } from "lucide-react";
 
-const services = [
+const categories = [
   {
-    icon: Home,
-    title: "Residential Cleaning",
-    description: "Keep your home spotless with our comprehensive residential cleaning services tailored to your needs.",
-    href: "/services#residential",
+    icon: Dumbbell,
+    title: "Weight Training",
+    description: "Premium dumbbells, barbells, and weight plates for building strength and muscle.",
+    href: "/products?category=weights",
   },
   {
-    icon: Building2,
-    title: "Commercial Cleaning",
-    description: "Professional cleaning solutions for offices, retail spaces, and commercial properties.",
-    href: "/services#commercial",
+    icon: Heart,
+    title: "Cardio Equipment",
+    description: "Treadmills, ellipticals, and rowing machines for cardiovascular fitness.",
+    href: "/products?category=cardio",
   },
   {
-    icon: Sparkles,
-    title: "Deep Cleaning",
-    description: "Thorough deep cleaning services that reach every corner and leave your space refreshed.",
-    href: "/services#deep",
+    icon: Zap,
+    title: "Supplements",
+    description: "High-quality protein powders, vitamins, and supplements for optimal performance.",
+    href: "/products?category=supplements",
   },
   {
-    icon: Truck,
-    title: "Move In/Out Cleaning",
-    description: "Make your move stress-free with our detailed move-in and move-out cleaning services.",
-    href: "/services#move",
+    icon: Trophy,
+    title: "Accessories",
+    description: "Yoga mats, resistance bands, and workout gear to enhance your training.",
+    href: "/products?category=accessories",
   },
 ];
 
 const features = [
   {
     icon: Shield,
-    title: "Insured & Bonded",
-    description: "Full coverage for your peace of mind",
+    title: "Quality Guaranteed",
+    description: "Premium products with warranty",
   },
   {
     icon: Clock,
-    title: "Flexible Scheduling",
-    description: "Book at times that work for you",
+    title: "Fast Shipping",
+    description: "Quick delivery to your door",
   },
   {
     icon: Users,
-    title: "Trained Professionals",
-    description: "Background-checked, experienced staff",
+    title: "Expert Support",
+    description: "Fitness specialists ready to help",
   },
   {
     icon: CheckCircle,
     title: "Satisfaction Guaranteed",
-    description: "We're not happy until you are",
+    description: "Love it or return it",
   },
 ];
 
 const testimonials = [
   {
-    name: "Sarah Johnson",
-    role: "Homeowner",
-    content: "Clear Choice Services transformed my home! Their attention to detail is incredible, and the team is always professional and friendly.",
+    name: "Alex Thompson",
+    role: "Fitness Enthusiast",
+    content: "FitGear Pro has everything I need for my home gym. The quality is outstanding and the prices are unbeatable. Highly recommend!",
     rating: 5,
   },
   {
-    name: "Michael Chen",
-    role: "Business Owner",
-    content: "We've been using Clear Choice for our office cleaning for over a year. Reliable, thorough, and great communication.",
+    name: "Maria Garcia",
+    role: "Personal Trainer",
+    content: "As a trainer, I trust FitGear Pro for my clients' equipment needs. Their supplements are pure and effective.",
     rating: 5,
   },
   {
-    name: "Emily Rodriguez",
-    role: "Property Manager",
-    content: "Their move-out cleaning service is a game-changer. Properties are always ready for new tenants without any issues.",
+    name: "David Lee",
+    role: "Marathon Runner",
+    content: "The cardio equipment from FitGear Pro helped me train for my first marathon. Fast shipping and excellent customer support.",
     rating: 5,
   },
 ];
@@ -94,25 +97,25 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-4xl text-center">
             <Badge variant="secondary" className="mb-4">
-              Trusted by 500+ Happy Customers
+              Premium Fitness Equipment & Gear
             </Badge>
             <h1 className="mb-6 text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              Professional Cleaning Services You Can{" "}
-              <span className="text-primary">Trust</span>
+              Elevate Your Fitness Journey with{" "}
+              <span className="text-primary">FitGear Pro</span>
             </h1>
             <p className="mb-8 text-lg text-muted-foreground md:text-xl">
-              Clear Choice Services delivers exceptional cleaning solutions for homes and businesses.
-              Experience the difference with our dedicated team of professionals.
+              Discover top-quality fitness equipment, supplements, and accessories designed to help you achieve your goals.
+              Shop with confidence and transform your workouts.
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link href="/contact">
-                  Get a Free Quote
+                <Link href="/products">
+                  Shop Now
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                <Link href="/services">View Our Services</Link>
+                <Link href="/products">Browse Categories</Link>
               </Button>
             </div>
           </div>
@@ -144,31 +147,31 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
-              Our Services
+              Shop by Category
             </h2>
             <p className="text-lg text-muted-foreground">
-              From routine cleaning to specialized deep cleaning, we offer comprehensive solutions
-              to meet all your cleaning needs.
+              Explore our wide range of fitness products, from equipment to supplements,
+              designed to support your health and wellness goals.
             </p>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => (
-              <Card key={service.title} className="group transition-all hover:shadow-lg hover:border-primary/50">
+            {categories.map((category) => (
+              <Card key={category.title} className="group transition-all hover:shadow-lg hover:border-primary/50">
                 <CardHeader>
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
-                    <service.icon className="h-6 w-6 text-primary" />
+                    <category.icon className="h-6 w-6 text-primary" />
                   </div>
-                  <CardTitle className="text-xl">{service.title}</CardTitle>
+                  <CardTitle className="text-xl">{category.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="mb-4 text-base">
-                    {service.description}
+                    {category.description}
                   </CardDescription>
                   <Link
-                    href={service.href}
+                    href={category.href}
                     className="inline-flex items-center text-sm font-medium text-primary hover:underline"
                   >
-                    Learn more
+                    Shop now
                     <ArrowRight className="ml-1 h-4 w-4" />
                   </Link>
                 </CardContent>
@@ -177,8 +180,8 @@ export default function HomePage() {
           </div>
           <div className="mt-12 text-center">
             <Button asChild variant="outline" size="lg">
-              <Link href="/services">
-                View All Services
+              <Link href="/products">
+                View All Products
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -224,16 +227,16 @@ export default function HomePage() {
           <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center md:px-12">
             <div className="relative z-10">
               <h2 className="mb-4 text-3xl font-bold text-primary-foreground md:text-4xl">
-                Ready for a Cleaner Space?
+                Ready to Transform Your Fitness?
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-primary-foreground/90">
-                Get started today with a free, no-obligation quote. Our team is ready to help
-                you achieve the clean, comfortable space you deserve.
+                Start your journey today with premium fitness gear. Our experts are here to help
+                you reach your goals with the best equipment and supplements.
               </p>
               <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Button asChild size="lg" variant="secondary">
-                  <Link href="/contact">
-                    Get Your Free Quote
+                  <Link href="/products">
+                    Start Shopping
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -243,7 +246,7 @@ export default function HomePage() {
                   variant="outline"
                   className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
                 >
-                  <a href="tel:+1234567890">Call (123) 456-7890</a>
+                  <Link href="/contact">Contact Support</Link>
                 </Button>
               </div>
             </div>
