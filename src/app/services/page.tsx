@@ -3,6 +3,8 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { COMPANY_INFO } from "@/lib/constants";
+import type { ServiceItem, AdditionalService } from "@/lib/types";
 import {
   Home,
   Building2,
@@ -17,9 +19,14 @@ import {
 export const metadata: Metadata = {
   title: "Our Services | Clear Choice Services",
   description: "Explore our comprehensive cleaning services including residential, commercial, deep cleaning, and move in/out cleaning solutions.",
+  openGraph: {
+    title: "Our Services | Clear Choice Services",
+    description: "Explore our comprehensive cleaning services for homes and businesses.",
+    type: "website",
+  },
 };
 
-const services = [
+const services: ServiceItem[] = [
   {
     id: "residential",
     icon: Home,
@@ -90,7 +97,7 @@ const services = [
   },
 ];
 
-const additionalServices = [
+const additionalServices: AdditionalService[] = [
   { name: "Window Cleaning", description: "Interior and exterior window cleaning" },
   { name: "Carpet Cleaning", description: "Deep carpet shampooing and stain removal" },
   { name: "Post-Construction", description: "Cleanup after renovation or construction" },
@@ -118,38 +125,40 @@ export default function ServicesPage() {
       </section>
 
       {/* Main Services */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="main-services-heading">
+        <h2 id="main-services-heading" className="sr-only">Main Services</h2>
         <div className="container mx-auto px-4">
           <div className="space-y-16">
             {services.map((service, index) => (
-              <div
+              <article
                 key={service.id}
                 id={service.id}
                 className={`scroll-mt-20 ${index % 2 === 1 ? "bg-muted/30 -mx-4 px-4 py-12 md:-mx-8 md:px-8 rounded-2xl" : ""}`}
+                aria-labelledby={`${service.id}-heading`}
               >
                 <div className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-center">
                   <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                     <div className="flex items-center gap-3 mb-4">
                       <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                        <service.icon className="h-6 w-6 text-primary" />
+                        <service.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                       </div>
                       {service.popular && (
                         <Badge variant="secondary">Most Popular</Badge>
                       )}
                     </div>
-                    <h2 className="mb-4 text-3xl font-bold text-foreground">
+                    <h3 id={`${service.id}-heading`} className="mb-4 text-3xl font-bold text-foreground">
                       {service.title}
-                    </h2>
+                    </h3>
                     <p className="mb-6 text-lg text-muted-foreground">
                       {service.longDescription}
                     </p>
                     <div className="flex items-center gap-4 mb-6">
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Calendar className="h-5 w-5" />
+                        <Calendar className="h-5 w-5" aria-hidden="true" />
                         <span>Flexible scheduling</span>
                       </div>
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Clock className="h-5 w-5" />
+                        <Clock className="h-5 w-5" aria-hidden="true" />
                         <span>Same-day available</span>
                       </div>
                     </div>
@@ -159,7 +168,7 @@ export default function ServicesPage() {
                     <Button asChild size="lg">
                       <Link href="/contact">
                         Get a Quote
-                        <ArrowRight className="ml-2 h-4 w-4" />
+                        <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                       </Link>
                     </Button>
                   </div>
@@ -172,10 +181,10 @@ export default function ServicesPage() {
                         </CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <ul className="space-y-3">
-                          {service.features.map((feature) => (
+                        <ul className="space-y-3" aria-label={`${service.title} features`}>
+                          {service.features?.map((feature) => (
                             <li key={feature} className="flex items-start gap-3">
-                              <CheckCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                              <CheckCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
                               <span className="text-muted-foreground">{feature}</span>
                             </li>
                           ))}
@@ -184,17 +193,17 @@ export default function ServicesPage() {
                     </Card>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* Additional Services */}
-      <section className="bg-muted/30 py-16">
+      <section className="bg-muted/30 py-16" aria-labelledby="additional-services-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground">
+            <h2 id="additional-services-heading" className="mb-4 text-3xl font-bold text-foreground">
               Additional Services
             </h2>
             <p className="text-lg text-muted-foreground">
@@ -217,11 +226,11 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="services-cta-heading">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-12 text-center md:px-12">
             <div className="relative z-10">
-              <h2 className="mb-4 text-3xl font-bold text-primary-foreground">
+              <h2 id="services-cta-heading" className="mb-4 text-3xl font-bold text-primary-foreground">
                 Not Sure Which Service You Need?
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-primary-foreground/90">
@@ -232,7 +241,7 @@ export default function ServicesPage() {
                 <Button asChild size="lg" variant="secondary">
                   <Link href="/contact">
                     Schedule a Consultation
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button
@@ -241,12 +250,14 @@ export default function ServicesPage() {
                   variant="outline"
                   className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
                 >
-                  <a href="tel:+1234567890">Call (123) 456-7890</a>
+                  <a href={COMPANY_INFO.phoneHref} aria-label={`Call us at ${COMPANY_INFO.phone}`}>
+                    Call {COMPANY_INFO.phone}
+                  </a>
                 </Button>
               </div>
             </div>
-            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           </div>
         </div>
       </section>
