@@ -8,7 +8,7 @@ import { Menu, Phone } from "lucide-react";
 
 const navigation = [
   { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
+  { name: "Products", href: "/products" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
@@ -22,11 +22,11 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-            <span className="text-xl font-bold text-primary-foreground">CC</span>
+            <span className="text-xl font-bold text-primary-foreground">FP</span>
           </div>
           <div className="hidden sm:block">
-            <span className="text-xl font-bold text-primary">Clear Choice</span>
-            <span className="text-xl font-light text-foreground"> Services</span>
+            <span className="text-xl font-bold text-primary">FitGear</span>
+            <span className="text-xl font-light text-foreground"> Pro</span>
           </div>
         </Link>
 
@@ -44,16 +44,9 @@ export function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex md:items-center md:space-x-4">
-          <a
-            href="tel:+1234567890"
-            className="flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-primary"
-          >
-            <Phone className="h-4 w-4" />
-            <span>(123) 456-7890</span>
-          </a>
+        <div className="hidden md:flex md:items-center">
           <Button asChild>
-            <Link href="/contact">Get a Quote</Link>
+            <Link href="/products">Shop Now</Link>
           </Button>
         </div>
 
@@ -69,11 +62,11 @@ export function Header() {
             <div className="flex flex-col space-y-6 pt-6">
               <Link href="/" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-                  <span className="text-xl font-bold text-primary-foreground">CC</span>
+                  <span className="text-xl font-bold text-primary-foreground">FP</span>
                 </div>
                 <div>
-                  <span className="text-xl font-bold text-primary">Clear Choice</span>
-                  <span className="text-xl font-light text-foreground"> Services</span>
+                  <span className="text-xl font-bold text-primary">FitGear</span>
+                  <span className="text-xl font-light text-foreground"> Pro</span>
                 </div>
               </Link>
               <nav className="flex flex-col space-y-4">
@@ -89,16 +82,9 @@ export function Header() {
                 ))}
               </nav>
               <div className="flex flex-col space-y-4 pt-4 border-t">
-                <a
-                  href="tel:+1234567890"
-                  className="flex items-center space-x-2 text-lg font-medium text-foreground hover:text-primary"
-                >
-                  <Phone className="h-5 w-5" />
-                  <span>(123) 456-7890</span>
-                </a>
                 <Button asChild size="lg" className="w-full">
-                  <Link href="/contact" onClick={() => setIsOpen(false)}>
-                    Get a Quote
+                  <Link href="/products" onClick={() => setIsOpen(false)}>
+                    Shop Now
                   </Link>
                 </Button>
               </div>
