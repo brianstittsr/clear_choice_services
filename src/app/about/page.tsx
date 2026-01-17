@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import type { CompanyValue, TeamMember, Stat } from "@/lib/types";
 import {
   Target,
   Eye,
@@ -17,9 +18,14 @@ import {
 export const metadata: Metadata = {
   title: "About Us | Clear Choice Services",
   description: "Learn about Clear Choice Services - our mission, values, and the dedicated team behind our professional cleaning services.",
+  openGraph: {
+    title: "About Us | Clear Choice Services",
+    description: "Learn about our mission, values, and the dedicated team behind our professional cleaning services.",
+    type: "website",
+  },
 };
 
-const values = [
+const values: CompanyValue[] = [
   {
     icon: Heart,
     title: "Customer First",
@@ -42,14 +48,14 @@ const values = [
   },
 ];
 
-const stats = [
+const stats: Stat[] = [
   { value: "500+", label: "Happy Customers" },
   { value: "10+", label: "Years Experience" },
   { value: "15,000+", label: "Cleanings Completed" },
   { value: "98%", label: "Satisfaction Rate" },
 ];
 
-const team = [
+const team: TeamMember[] = [
   {
     name: "Sarah Mitchell",
     role: "Founder & CEO",
@@ -91,11 +97,11 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="story-heading">
         <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
             <div>
-              <h2 className="mb-6 text-3xl font-bold text-foreground">Our Story</h2>
+              <h2 id="story-heading" className="mb-6 text-3xl font-bold text-foreground">Our Story</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
                   Clear Choice Services was founded in 2014 with a simple mission: to provide
@@ -116,9 +122,9 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4" role="list" aria-label="Company statistics">
               {stats.map((stat) => (
-                <Card key={stat.label} className="text-center">
+                <Card key={stat.label} className="text-center" role="listitem">
                   <CardContent className="pt-6">
                     <p className="text-4xl font-bold text-primary mb-2">{stat.value}</p>
                     <p className="text-sm text-muted-foreground">{stat.label}</p>
@@ -131,14 +137,15 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="bg-muted/30 py-16">
+      <section className="bg-muted/30 py-16" aria-labelledby="mission-vision-heading">
+        <h2 id="mission-vision-heading" className="sr-only">Mission and Vision</h2>
         <div className="container mx-auto px-4">
           <div className="grid gap-8 md:grid-cols-2">
             <Card className="bg-background">
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                    <Target className="h-6 w-6 text-primary" />
+                    <Target className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
                   <h3 className="text-2xl font-bold text-foreground">Our Mission</h3>
                 </div>
@@ -154,7 +161,7 @@ export default function AboutPage() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                    <Eye className="h-6 w-6 text-primary" />
+                    <Eye className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
                   <h3 className="text-2xl font-bold text-foreground">Our Vision</h3>
                 </div>
@@ -170,10 +177,10 @@ export default function AboutPage() {
       </section>
 
       {/* Values Section */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="values-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground">Our Core Values</h2>
+            <h2 id="values-heading" className="mb-4 text-3xl font-bold text-foreground">Our Core Values</h2>
             <p className="text-lg text-muted-foreground">
               These principles guide everything we do and define who we are as a company.
             </p>
@@ -183,7 +190,7 @@ export default function AboutPage() {
               <Card key={value.title} className="text-center">
                 <CardContent className="pt-6">
                   <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                    <value.icon className="h-7 w-7 text-primary" />
+                    <value.icon className="h-7 w-7 text-primary" aria-hidden="true" />
                   </div>
                   <h3 className="mb-2 text-xl font-semibold text-foreground">{value.title}</h3>
                   <p className="text-sm text-muted-foreground">{value.description}</p>
@@ -195,10 +202,10 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section id="team" className="bg-muted/30 py-16 scroll-mt-20">
+      <section id="team" className="bg-muted/30 py-16 scroll-mt-20" aria-labelledby="team-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground">Meet Our Team</h2>
+            <h2 id="team-heading" className="mb-4 text-3xl font-bold text-foreground">Meet Our Team</h2>
             <p className="text-lg text-muted-foreground">
               Our dedicated team of professionals is committed to delivering exceptional service.
             </p>
@@ -208,7 +215,7 @@ export default function AboutPage() {
               <Card key={member.name} className="bg-background">
                 <CardContent className="pt-6">
                   <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
-                    <Users className="h-10 w-10 text-primary" />
+                    <Users className="h-10 w-10 text-primary" aria-hidden="true" />
                   </div>
                   <h3 className="mb-1 text-lg font-semibold text-foreground text-center">
                     {member.name}
@@ -223,10 +230,10 @@ export default function AboutPage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="why-choose-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground">Why Choose Clear Choice?</h2>
+            <h2 id="why-choose-heading" className="mb-4 text-3xl font-bold text-foreground">Why Choose Clear Choice?</h2>
             <p className="text-lg text-muted-foreground">
               Here&apos;s what sets us apart from other cleaning services.
             </p>
@@ -234,7 +241,7 @@ export default function AboutPage() {
           <div className="grid gap-6 md:grid-cols-3">
             <div className="flex flex-col items-center text-center p-6">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                <Shield className="h-7 w-7 text-primary" />
+                <Shield className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Fully Insured</h3>
               <p className="text-muted-foreground">
@@ -243,7 +250,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col items-center text-center p-6">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                <Users className="h-7 w-7 text-primary" />
+                <Users className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Vetted Staff</h3>
               <p className="text-muted-foreground">
@@ -252,7 +259,7 @@ export default function AboutPage() {
             </div>
             <div className="flex flex-col items-center text-center p-6">
               <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-                <Clock className="h-7 w-7 text-primary" />
+                <Clock className="h-7 w-7 text-primary" aria-hidden="true" />
               </div>
               <h3 className="mb-2 text-xl font-semibold text-foreground">Flexible Scheduling</h3>
               <p className="text-muted-foreground">
@@ -264,11 +271,11 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16">
+      <section className="py-16" aria-labelledby="about-cta-heading">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-12 text-center md:px-12">
             <div className="relative z-10">
-              <h2 className="mb-4 text-3xl font-bold text-primary-foreground">
+              <h2 id="about-cta-heading" className="mb-4 text-3xl font-bold text-primary-foreground">
                 Ready to Experience the Clear Choice Difference?
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-primary-foreground/90">
@@ -278,12 +285,12 @@ export default function AboutPage() {
               <Button asChild size="lg" variant="secondary">
                 <Link href="/contact">
                   Get Your Free Quote
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
-            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           </div>
         </div>
       </section>

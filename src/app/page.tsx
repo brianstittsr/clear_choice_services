@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { COMPANY_INFO } from "@/lib/constants";
+import type { ServiceItem, Feature, Testimonial } from "@/lib/types";
 import {
   Home,
   Building2,
@@ -15,7 +17,7 @@ import {
   Users,
 } from "lucide-react";
 
-const services = [
+const services: ServiceItem[] = [
   {
     icon: Home,
     title: "Residential Cleaning",
@@ -42,7 +44,7 @@ const services = [
   },
 ];
 
-const features = [
+const features: Feature[] = [
   {
     icon: Shield,
     title: "Insured & Bonded",
@@ -65,7 +67,7 @@ const features = [
   },
 ];
 
-const testimonials = [
+const testimonials: Testimonial[] = [
   {
     name: "Sarah Johnson",
     role: "Homeowner",
@@ -85,6 +87,16 @@ const testimonials = [
     rating: 5,
   },
 ];
+
+function StarRating({ rating }: { rating: number }) {
+  return (
+    <div className="mb-4 flex" role="img" aria-label={`${rating} out of 5 stars`}>
+      {[...Array(rating)].map((_, i) => (
+        <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" aria-hidden="true" />
+      ))}
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -108,7 +120,7 @@ export default function HomePage() {
               <Button asChild size="lg" className="w-full sm:w-auto">
                 <Link href="/contact">
                   Get a Free Quote
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
@@ -118,18 +130,19 @@ export default function HomePage() {
           </div>
         </div>
         {/* Decorative elements */}
-        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
       </section>
 
       {/* Features Section */}
-      <section className="border-y bg-muted/30 py-12">
+      <section className="border-y bg-muted/30 py-12" aria-labelledby="features-heading">
+        <h2 id="features-heading" className="sr-only">Why Choose Us</h2>
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {features.map((feature) => (
               <div key={feature.title} className="flex flex-col items-center text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <feature.icon className="h-6 w-6 text-primary" />
+                  <feature.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                 </div>
                 <h3 className="mb-1 font-semibold text-foreground">{feature.title}</h3>
                 <p className="text-sm text-muted-foreground">{feature.description}</p>
@@ -140,10 +153,10 @@ export default function HomePage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20">
+      <section className="py-20" aria-labelledby="services-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+            <h2 id="services-heading" className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
               Our Services
             </h2>
             <p className="text-lg text-muted-foreground">
@@ -156,7 +169,7 @@ export default function HomePage() {
               <Card key={service.title} className="group transition-all hover:shadow-lg hover:border-primary/50">
                 <CardHeader>
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/20">
-                    <service.icon className="h-6 w-6 text-primary" />
+                    <service.icon className="h-6 w-6 text-primary" aria-hidden="true" />
                   </div>
                   <CardTitle className="text-xl">{service.title}</CardTitle>
                 </CardHeader>
@@ -165,11 +178,11 @@ export default function HomePage() {
                     {service.description}
                   </CardDescription>
                   <Link
-                    href={service.href}
+                    href={service.href || "#"}
                     className="inline-flex items-center text-sm font-medium text-primary hover:underline"
                   >
                     Learn more
-                    <ArrowRight className="ml-1 h-4 w-4" />
+                    <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </CardContent>
               </Card>
@@ -179,7 +192,7 @@ export default function HomePage() {
             <Button asChild variant="outline" size="lg">
               <Link href="/services">
                 View All Services
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -187,10 +200,10 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="bg-muted/30 py-20">
+      <section className="bg-muted/30 py-20" aria-labelledby="testimonials-heading">
         <div className="container mx-auto px-4">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
+            <h2 id="testimonials-heading" className="mb-4 text-3xl font-bold text-foreground md:text-4xl">
               What Our Customers Say
             </h2>
             <p className="text-lg text-muted-foreground">
@@ -201,16 +214,14 @@ export default function HomePage() {
             {testimonials.map((testimonial) => (
               <Card key={testimonial.name} className="bg-background">
                 <CardContent className="pt-6">
-                  <div className="mb-4 flex">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="mb-4 text-muted-foreground">&ldquo;{testimonial.content}&rdquo;</p>
-                  <div>
+                  <StarRating rating={testimonial.rating} />
+                  <blockquote>
+                    <p className="mb-4 text-muted-foreground">&ldquo;{testimonial.content}&rdquo;</p>
+                  </blockquote>
+                  <footer>
                     <p className="font-semibold text-foreground">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                  </div>
+                  </footer>
                 </CardContent>
               </Card>
             ))}
@@ -219,11 +230,11 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20">
+      <section className="py-20" aria-labelledby="cta-heading">
         <div className="container mx-auto px-4">
           <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-center md:px-12">
             <div className="relative z-10">
-              <h2 className="mb-4 text-3xl font-bold text-primary-foreground md:text-4xl">
+              <h2 id="cta-heading" className="mb-4 text-3xl font-bold text-primary-foreground md:text-4xl">
                 Ready for a Cleaner Space?
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-lg text-primary-foreground/90">
@@ -234,7 +245,7 @@ export default function HomePage() {
                 <Button asChild size="lg" variant="secondary">
                   <Link href="/contact">
                     Get Your Free Quote
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button
@@ -243,13 +254,15 @@ export default function HomePage() {
                   variant="outline"
                   className="border-primary-foreground/20 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
                 >
-                  <a href="tel:+1234567890">Call (123) 456-7890</a>
+                  <a href={COMPANY_INFO.phoneHref} aria-label={`Call us at ${COMPANY_INFO.phone}`}>
+                    Call {COMPANY_INFO.phone}
+                  </a>
                 </Button>
               </div>
             </div>
             {/* Decorative elements */}
-            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+            <div className="absolute -top-12 -right-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
+            <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" aria-hidden="true" />
           </div>
         </div>
       </section>

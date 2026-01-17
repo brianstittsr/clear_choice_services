@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select } from "@/components/ui/select";
+import { COMPANY_INFO, SERVICE_TYPES } from "@/lib/constants";
+import type { ContactFormData, ContactInfoItem } from "@/lib/types";
 import {
   Phone,
   Mail,
@@ -15,53 +18,47 @@ import {
   Send,
 } from "lucide-react";
 
-const contactInfo = [
+const contactInfo: ContactInfoItem[] = [
   {
     icon: Phone,
     title: "Phone",
-    content: "(123) 456-7890",
-    href: "tel:+1234567890",
+    content: COMPANY_INFO.phone,
+    href: COMPANY_INFO.phoneHref,
     description: "Mon-Fri 8am-6pm, Sat 9am-4pm",
   },
   {
     icon: Mail,
     title: "Email",
-    content: "info@clearchoiceservices.com",
-    href: "mailto:info@clearchoiceservices.com",
+    content: COMPANY_INFO.email,
+    href: COMPANY_INFO.emailHref,
     description: "We respond within 24 hours",
   },
   {
     icon: MapPin,
     title: "Address",
-    content: "123 Business Ave, Suite 100",
-    href: "https://maps.google.com",
-    description: "City, State 12345",
+    content: COMPANY_INFO.address.street,
+    href: COMPANY_INFO.mapsUrl,
+    description: `${COMPANY_INFO.address.city}, ${COMPANY_INFO.address.state} ${COMPANY_INFO.address.zip}`,
   },
   {
     icon: Clock,
     title: "Business Hours",
-    content: "Mon-Fri: 8am-6pm",
+    content: COMPANY_INFO.businessHours.weekdays,
     href: null,
-    description: "Sat: 9am-4pm, Sun: Closed",
+    description: `${COMPANY_INFO.businessHours.saturday}, ${COMPANY_INFO.businessHours.sunday}`,
   },
 ];
 
-const services = [
-  "Residential Cleaning",
-  "Commercial Cleaning",
-  "Deep Cleaning",
-  "Move In/Out Cleaning",
-  "Other",
-];
+const initialFormData: ContactFormData = {
+  name: "",
+  email: "",
+  phone: "",
+  service: "",
+  message: "",
+};
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState<ContactFormData>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -81,13 +78,11 @@ export default function ContactPage() {
     
     setIsSubmitting(false);
     setIsSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      service: "",
-      message: "",
-    });
+    setFormData(initialFormData);
+  };
+
+  const handleReset = () => {
+    setIsSubmitted(false);
   };
 
   return (
@@ -124,7 +119,7 @@ export default function ContactPage() {
                   {isSubmitted ? (
                     <div className="flex flex-col items-center justify-center py-8 text-center">
                       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-                        <CheckCircle className="h-8 w-8 text-green-600" />
+                        <CheckCircle className="h-8 w-8 text-green-600" aria-hidden="true" />
                       </div>
                       <h3 className="mb-2 text-xl font-semibold text-foreground">
                         Thank You!
@@ -132,7 +127,7 @@ export default function ContactPage() {
                       <p className="mb-6 text-muted-foreground">
                         Your message has been sent successfully. We&apos;ll be in touch soon!
                       </p>
-                      <Button onClick={() => setIsSubmitted(false)}>
+                      <Button onClick={handleReset}>
                         Send Another Message
                       </Button>
                     </div>
@@ -141,7 +136,7 @@ export default function ContactPage() {
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div className="space-y-2">
                           <label htmlFor="name" className="text-sm font-medium text-foreground">
-                            Full Name *
+                            Full Name <span className="text-destructive">*</span>
                           </label>
                           <Input
                             id="name"
@@ -150,11 +145,12 @@ export default function ContactPage() {
                             value={formData.name}
                             onChange={handleChange}
                             required
+                            aria-required="true"
                           />
                         </div>
                         <div className="space-y-2">
                           <label htmlFor="email" className="text-sm font-medium text-foreground">
-                            Email Address *
+                            Email Address <span className="text-destructive">*</span>
                           </label>
                           <Input
                             id="email"
@@ -164,6 +160,7 @@ export default function ContactPage() {
                             value={formData.email}
                             onChange={handleChange}
                             required
+                            aria-required="true"
                           />
                         </div>
                       </div>
@@ -179,31 +176,38 @@ export default function ContactPage() {
                             placeholder="(123) 456-7890"
                             value={formData.phone}
                             onChange={handleChange}
+                            aria-describedby="phone-hint"
                           />
+                          <span id="phone-hint" className="sr-only">
+                            Optional phone number for callback
+                          </span>
                         </div>
                         <div className="space-y-2">
                           <label htmlFor="service" className="text-sm font-medium text-foreground">
                             Service Interested In
                           </label>
-                          <select
+                          <Select
                             id="service"
                             name="service"
                             value={formData.service}
                             onChange={handleChange}
-                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                            aria-describedby="service-hint"
                           >
                             <option value="">Select a service</option>
-                            {services.map((service) => (
+                            {SERVICE_TYPES.map((service) => (
                               <option key={service} value={service}>
                                 {service}
                               </option>
                             ))}
-                          </select>
+                          </Select>
+                          <span id="service-hint" className="sr-only">
+                            Select the type of cleaning service you are interested in
+                          </span>
                         </div>
                       </div>
                       <div className="space-y-2">
                         <label htmlFor="message" className="text-sm font-medium text-foreground">
-                          Message *
+                          Message <span className="text-destructive">*</span>
                         </label>
                         <Textarea
                           id="message"
@@ -213,18 +217,25 @@ export default function ContactPage() {
                           value={formData.message}
                           onChange={handleChange}
                           required
+                          aria-required="true"
                         />
                       </div>
-                      <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                      <Button 
+                        type="submit" 
+                        size="lg" 
+                        className="w-full" 
+                        disabled={isSubmitting}
+                        aria-busy={isSubmitting}
+                      >
                         {isSubmitting ? (
                           <>
-                            <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                            <span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
                             Sending...
                           </>
                         ) : (
                           <>
                             Send Message
-                            <Send className="ml-2 h-4 w-4" />
+                            <Send className="ml-2 h-4 w-4" aria-hidden="true" />
                           </>
                         )}
                       </Button>
@@ -250,7 +261,7 @@ export default function ContactPage() {
                     <CardContent className="pt-6">
                       <div className="flex items-start gap-4">
                         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0">
-                          <item.icon className="h-5 w-5 text-primary" />
+                          <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
                         </div>
                         <div>
                           <h3 className="font-semibold text-foreground">{item.title}</h3>
@@ -278,12 +289,12 @@ export default function ContactPage() {
               <Card className="overflow-hidden">
                 <div className="aspect-video bg-muted flex items-center justify-center">
                   <div className="text-center p-8">
-                    <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                    <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" aria-hidden="true" />
                     <p className="text-muted-foreground">
                       Interactive map would be displayed here
                     </p>
                     <a
-                      href="https://maps.google.com"
+                      href={COMPANY_INFO.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-primary hover:underline text-sm"
